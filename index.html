@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>D-Day</title>
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: Arial;
+    color: white;
+    text-align: center;
+
+    background: url('baby.png') no-repeat center center;
+    background-size: cover;
+  }
+
+  .box {
+    background: rgba(0,0,0,0.3);
+    padding: 30px;
+    border-radius: 20px;
+  }
+
+  .dday {
+    font-size: 50px;
+    font-weight: bold;
+  }
+
+  .msg {
+    margin-top: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <div class="dday" id="dday"></div>
+  <div class="msg">we are waiting for hamo</div>
+</div>
+
+<script>
+  const target = new Date("2026-06-26");
+
+  function update() {
+    const now = new Date();
+    const diff = target - now;
+    const d = Math.ceil(diff / (1000*60*60*24));
+
+    document.getElementById("dday").innerText =
+      d > 0 ? "D-" + d :
+      d === 0 ? "D-DAY ❤️" :
+      "D+" + Math.abs(d);
+  }
+
+  update();
+</script>
+
+</body>
+</html>
